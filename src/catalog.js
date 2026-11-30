@@ -33,6 +33,8 @@ import { descriptor as nautilus } from './mechanisms/nautilus/index.js';
 import { descriptor as grasshopper } from './mechanisms/grasshopper/index.js';
 import { descriptor as pangolin } from './mechanisms/pangolin/index.js';
 import { descriptor as tiltrotor } from './mechanisms/tiltrotor/index.js';
+import { descriptor as peacock } from './mechanisms/peacock/index.js';
+import { descriptor as helios } from './mechanisms/helios/index.js';
 
 export const MECHANISMS = Object.freeze([
   {
@@ -91,4 +93,6 @@ export const MECHANISMS = Object.freeze([
   grasshopper,
   pangolin,
   tiltrotor,
+  peacock,
+  helios,
 ]);

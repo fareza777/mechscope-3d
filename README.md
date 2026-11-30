@@ -1,6 +1,6 @@
 # MechScope 3D: How It Works
 
-An offline mechanical anatomy studio by **F7 Developer**, with thirty-five interactive mechanisms built from procedural geometry and deterministic kinematics. The flagship is **ARACHNE SC–08**, an original eight-legged robotic spider.
+An offline mechanical anatomy studio by **F7 Developer**, with thirty-seven interactive mechanisms built from procedural geometry and deterministic kinematics. The flagship is **ARACHNE SC–08**, an original eight-legged robotic spider.
 
 | Mechanism | Focus |
 |---|---|
@@ -39,6 +39,8 @@ An offline mechanical anatomy studio by **F7 Developer**, with thirty-five inter
 | SALTUS G6 | Jumping grasshopper: six IK legs, giant hind thighs, fourteen folding fan panels and a five-act hop |
 | MANIS P12 | Armoured pangolin: eight trunk vertebrae, 56 hinged scales, digging paws and a twelve-link curling tail |
 | AQUILA TR-9 | Tilt-rotor aircraft: wing stow, 90° nacelle conversion, six folding blades, solved swashplates, retracting gear, ramp, rescue hoist and a banked cruise |
+| PAVO F24 | Courtship automaton: 24 eye feathers, 72 rigid tail links, gimballed eyes, feathered wings, articulated crest and two strutting legs |
+| HELIOS R12 | Toroidal research system: twelve opening coil pods, three helical light streams, six two-link service robots, axial injector and six phased coolant pumps |
 
 ## Release status
 
@@ -48,7 +50,7 @@ The production Gradle variant refuses to build without real advertising configur
 
 ## The experience
 
-- **Explore:** Thirty-four PBR procedural mechanisms, environment reflections, studio lighting, shadows, 360° orbit, pinch zoom, camera presets, on-screen previous/next navigation and immersive view. Playback and camera controls stay outside the canvas; compact statistics preserve viewer space.
+- **Explore:** Thirty-six PBR procedural mechanisms, environment reflections, studio lighting, shadows, 360° orbit, pinch zoom, camera presets, on-screen previous/next navigation and immersive view. Playback and camera controls stay outside the canvas; compact statistics preserve viewer space.
 - **Anatomy:** Select model components or search the component index; inspect purpose, mechanism, material and live readouts. Solid, X-ray and section modes.
 - **How it works:** Five measured, model-specific lessons per mechanism, linked to camera, material and explosion states.
 - **Exploded:** Continuously separate and reassemble subassemblies without switching to a video or another model.
@@ -79,7 +81,7 @@ Application source is MIT. Supplied F7 Developer brand assets and trademarks are
 src/catalog.js          mechanism descriptors and lazy geometry loading
 src/spider/kin.js        pure math, design dimensions, trajectories and lessons
 src/spider/model.js      procedural geometry, component metadata, posed assemblies
-src/mechanisms/          twenty-nine additional descriptors, samplers and geometry models
+src/mechanisms/          thirty-one additional descriptors, samplers and geometry models
 src/viewer/stage.js      Three.js lighting, environment, camera, picking and quality
 src/main.js             mobile interface, state, settings and native bridge
 src/style.css           responsive light/dark interface
@@ -159,6 +161,6 @@ The same runner can attach to a **debug** MechScope Android WebView using an exp
 
 The target US base price for the permanent `remove_ads` product is **$4.99**, configured in Play Console. Checkout uses the localized price provided by Google Play; the UI does not fabricate a price or entitlement when configuration is missing. Restored purchases require a valid signature and correct package/product/state. Pending purchases are not granted. Signed acknowledged receipts support offline access but cannot detect refunds or account changes until reconnection.
 
-Consent is required before ads can be requested. Banners occupy a native container outside the viewer and above system-navigation insets. Interstitials are limited to a collection transition, never shown on first launch, and rate-limited to at least three minutes. Rewarded ads are explicitly requested and grant a 15-minute ad break in the current app session only from the SDK's earned-reward callback. They never change rendering quality or unlock settings. All thirty-five offline mechanisms remain available without watching an ad.
+Consent is required before ads can be requested. Banners occupy a native container outside the viewer and above system-navigation insets. Interstitials are limited to a collection transition, never shown on first launch, and rate-limited to at least three minutes. Rewarded ads are explicitly requested and grant a 15-minute ad break in the current app session only from the SDK's earned-reward callback. They never change rendering quality or unlock settings. All thirty-seven offline mechanisms remain available without watching an ad.
 
 For production hardening, add a secure Play Developer API purchase-verification backend and real-time developer notifications, complete policy review and test actual purchase/cancellation/refund/restore flows on a Play test track.
