@@ -11,11 +11,11 @@ export const mul=(a,k)=>a.map(v=>v*k);
 export const add=(a,b)=>a.map((v,i)=>v+b[i]);
 const wrap=x=>((x%1)+1)%1, smooth=x=>{const t=clamp(x,0,1,0);return t*t*t*(t*(6*t-15)+10)},mix=(a,b,t)=>a+(b-a)*t,rad=d=>d*Math.PI/180;
 const HOME={yaw:-20,shoulder:28,elbow:27,wrist:30,roll:0,gap:.12};
-const PICK={yaw:-58,shoulder:47,elbow:55,wrist:76,roll:0,gap:.12};
+const PICK={yaw:-58,shoulder:47,elbow:55,wrist:82,roll:0,gap:.12};
 const GRIP={...PICK,gap:.061};
 const LIFT={yaw:-42,shoulder:18,elbow:16,wrist:38,roll:28,gap:.061};
 const INSPECT={yaw:8,shoulder:18,elbow:22,wrist:54,roll:85,gap:.061};
-const PLACE={yaw:34,shoulder:43,elbow:48,wrist:75,roll:0,gap:.061};
+const PLACE={yaw:34,shoulder:43,elbow:48,wrist:85,roll:0,gap:.061};
 const RELEASE={...PLACE,gap:.12};
 const KEYS=Object.freeze([[0,HOME],[.08,PICK],[.15,GRIP],[.24,LIFT],[.38,INSPECT],[.48,INSPECT],[.57,LIFT],[.66,PLACE],[.73,RELEASE],[.83,HOME],[1,HOME]]);
 export function poseAt(phase=0,input=DEFAULT_INPUTS){
