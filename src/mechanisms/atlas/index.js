@@ -1,0 +1,22 @@
+import { DEFAULT_INPUTS, cycleHz, sample } from './kin.js';
+export const descriptor={
+ id:'atlas-px12',title:'APEX R6',family:'Six-Axis Industrial Robot',collection:'038',
+ tagline:'Feed a module, seat it, press it home, lock it.',
+ description:'A deliberately recognizable, heavy industrial robotic manipulator with a floor-bolted pedestal, transverse shoulder and elbow journals, broad forged teal castings, a rotary wrist and a parallel pneumatic gripper. Two solid work pedestals flank the robot: an incoming tray feeds one sensor module, and a socket press receives, presses and latches it while the completed unit remains seated. Every servo gear and guide roller belongs to a named joint or station. This is an educational kinematics choreography, not a manufacturer CAD, dynamics or collision simulation.',
+ defaultInputs:DEFAULT_INPUTS,
+ controls:[
+  {key:'cadence',label:'Programme tempo',min:.035,max:.14,step:.005,unit:'Hz',precision:3},
+  {key:'reach',label:'Arm extension',min:0,max:1,step:.01,unit:'',precision:2},
+  {key:'grip',label:'Gripper opening',min:0,max:1,step:.01,unit:'',precision:2},
+  {key:'inspect',label:'Inspection roll',min:0,max:1,step:.01,unit:'',precision:2},
+ ],
+ specs:[{value:'06',label:'ROBOT AXES'},{value:'01',label:'PICK–PLACE CYCLE'}],cycleLabel:'PICK · TRANSFER · PRESS-FIT · LOCK',cycleHz,sample,
+ lessons:[
+  {title:'Recognise the whole industrial manipulator',short:'Follow base to end effector',text:'The silhouette is constrained to an ordinary six-axis industrial robot rather than an invented animal. A broad bolted pedestal carries a slewing turret, a wide shoulder hinge supports one thick upper arm, the elbow connects a solid forearm, and the wrist carries a working parallel jaw unit. Every attached plate, motor and bearing belongs to this same visible load path.',view:'home',mode:'solid',explode:0,fact:'There is no second independent vehicle or unexplained object beneath the robot.'},
+  {title:'A gripper is the business end, not a drill',short:'Two opposing jaw carriages',text:'The jaws slide on twin polished guide rods inside the manifold. Their pale fingers carry dark rubber friction pads, and the machined billet fits precisely between them during the transfer. Jaw opening and separation are numeric readouts; unlike an ornamental claw, the two fingers remain parallel as the grip rolls for inspection.',fact:'Current gap = 39 mm + commanded half-gap on each side, with equal inward/outward jaw displacement.',view:'detail',mode:'solid',explode:.18},
+  {title:'Joint torque is visible where it belongs',short:'Servo housings on the actual pivots',text:'Each gearcase is associated with a shoulder, upper-arm, elbow or wrist pivot. The shoulder balance piston extends from a support point in the turret frame to the upper-arm bracket, its sleeve remaining stationary while the visible rod stroke changes. Cooling fans attach to the motor housings and not to unexplained bodies floating below the arm.',view:'detail',mode:'xray',explode:.22,fact:'Servo telegraph motions are prescribed for educational clarity; gear tooth forces and inverter dynamics are not simulated.'},
+  {title:'Pick the module. Seat it. Press it home.',short:'Follow the component, not the arm',text:'The feeder carriage delivers a machined sensor module along two guide runners and stops under the jaws. The gripper closes, lifts the module and rolls it for orientation, then lowers it into the keyed socket on the press pedestal. A guided press shoe descends onto the cap, two brass latches close over the flange, and the completed unit stays seated while the arm withdraws to fetch the next module.',fact:'The module rides the tray, the jaws, and finally the socket; it never floats free between those named hosts.',view:'side',mode:'solid',explode:0},
+  {title:'One local transform per mechanism',short:'Bind once and pose exactly',text:'Every selectable assembly has a saved local frame. Whole motion chains revisit these local pivots at each sample and never accumulate offsets as phase progresses. Exploded and reassembled views therefore keep the same component identities and spatial relationships. The public cycle repeats exactly, including the inspection roll and guided material handoff.',fact:'Change speed or scrub freely; tone colours, model identity and native offline availability are preserved.',view:'exploded',mode:'xray',explode:.65},
+ ],
+ async createModel(){return(await import('./model.js')).createModel()},
+};
